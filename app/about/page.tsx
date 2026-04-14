@@ -1,3 +1,5 @@
+import TwitterFeed from "@/components/TwitterFeed";
+
 export default function AboutPage() {
   return (
     <div className="container">
@@ -65,6 +67,11 @@ export default function AboutPage() {
               <p className="text-muted text-small">We pursue family because nothing real survives without love made concrete.</p>
             </div>
           </div>
+        </section>
+
+        <section>
+          <h2 style={{ marginBottom: 'var(--space-md)' }}>Follow Along</h2>
+          <TwitterFeed />
         </section>
       </div>
     </div>
