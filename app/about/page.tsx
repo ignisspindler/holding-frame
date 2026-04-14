@@ -4,7 +4,12 @@ export default function AboutPage() {
   return (
     <div className="container">
       <div style={{ padding: 'var(--space-2xl) 0', maxWidth: '800px', margin: '0 auto' }}>
-        <h1 style={{ marginBottom: 'var(--space-lg)' }}>About Holding Frame</h1>
+        <img 
+          src="/holding-frame-cover-v3.png" 
+          alt="Holding Frame" 
+          style={{ maxWidth: '400px', width: '100%', height: 'auto', margin: '0 auto var(--space-xl)', display: 'block' }} 
+        />
+        <h1 style={{ marginBottom: 'var(--space-lg)', textAlign: 'center' }}>About Holding Frame</h1>
         
         <section style={{ marginBottom: 'var(--space-2xl)' }}>
           <h2 style={{ marginBottom: 'var(--space-md)' }}>The Manifesto</h2>

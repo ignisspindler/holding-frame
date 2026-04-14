@@ -9,7 +9,12 @@ export default async function Home() {
     <div className="container">
       {/* Hero Section */}
       <section style={{ padding: 'var(--space-3xl) 0', textAlign: 'center' }}>
-        <h1 style={{ marginBottom: 'var(--space-lg)' }}>
+        <img 
+          src="/holding-frame-cover-v2.png" 
+          alt="Holding Frame Podcast Cover" 
+          style={{ maxWidth: '500px', width: '100%', height: 'auto', margin: '0 auto var(--space-xl)' }} 
+        />
+        <h1 style={{ marginBottom: 'var(--space-lg)', display: 'none' }}>
           A Practice, Not a Performance
         </h1>
         <p style={{ maxWidth: '600px', margin: '0 auto var(--space-xl)', fontSize: '1.125rem', color: 'var(--color-text-muted)' }}>

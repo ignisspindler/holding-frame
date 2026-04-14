@@ -22,8 +22,9 @@ export default function RootLayout({
         <header className="border-b border-[var(--color-border)]">
           <nav className="container" style={{ padding: 'var(--space-lg) var(--space-lg)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <Link href="/" style={{ fontFamily: headingFont, fontSize: '1.5rem', color: 'var(--color-cream)', textDecoration: 'none' }}>
-                HOLDING FRAME
+              <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-md)', textDecoration: 'none' }}>
+                <img src="/holding-frame-cover-v1.png" alt="Holding Frame Logo" style={{ height: '60px', width: 'auto' }} />
+                <span style={{ fontFamily: headingFont, fontSize: '1.5rem', color: 'var(--color-cream)' }}>HOLDING FRAME</span>
               </Link>
               <div style={{ display: 'flex', gap: 'var(--space-lg)', alignItems: 'center' }}>
                 <Link href="/episodes" className="nav-link">Episodes</Link>
