@@ -8,7 +8,7 @@ export default function TwitterFeed() {
     const script = document.createElement("script");
     script.src = "https://platform.twitter.com/widgets.js";
     script.async = true;
-    script.charSet = "utf-8";
+    script.charset = "utf-8";
     document.body.appendChild(script);
   }, []);
 
