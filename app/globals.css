@@ -8,24 +8,26 @@
   --color-sage: #B3D6B5;
   --color-leaf: #73A47F;
   --color-purple: #4D3072;
+  --color-amber: #C49A2A;
+  --color-iron: #2E3E52;
   
   /* Backgrounds */
-  --color-bg: #0a0a0a;
-  --color-bg-card: #111111;
-  --color-bg-elevated: #1a1a1a;
-  
+  --color-bg: #1a1a1a;
+  --color-bg-card: #2c2c2c;
+  --color-bg-elevated: #363636;
+
   /* Text */
   --color-text: var(--color-cream);
-  --color-text-muted: #888888;
-  --color-text-dim: #555555;
-  
+  --color-text-muted: #d8dbd5;
+  --color-text-dim: rgba(236, 237, 231, 0.55);
+
   /* Borders */
-  --color-border: #2a2a2a;
-  --color-border-elevated: #333333;
-  
+  --color-border: rgba(41, 94, 55, 0.4);
+  --color-border-elevated: rgba(179, 214, 181, 0.22);
+
   /* Accents */
   --color-accent: var(--color-purple);
-  --color-accent-subtle: rgba(77, 48, 114, 0.3);
+  --color-accent-subtle: rgba(77, 48, 114, 0.35);
   
   /* Fonts */
   --font-heading: 'Playfair Display', Georgia, serif;
@@ -138,7 +140,7 @@ a:hover {
 }
 
 .btn-primary:hover {
-  background-color: #357045;
+  background-color: var(--color-leaf);
 }
 
 .btn-secondary {
@@ -158,11 +160,12 @@ a:hover {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--space-lg);
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .card:hover {
-  border-color: var(--color-border-elevated);
+  border-color: rgba(196, 154, 42, 0.5);
+  background-color: var(--color-bg-elevated);
 }
 
 /* Forms */
@@ -218,3 +221,158 @@ input::placeholder, textarea::placeholder {
 .mb-md { margin-bottom: var(--space-md); }
 .mb-lg { margin-bottom: var(--space-lg); }
 .mb-xl { margin-bottom: var(--space-xl); }
+
+/* ─── Background layer system ─── */
+
+.bg-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Ensure page content paints above the background layer */
+body > header,
+body > main,
+body > footer {
+  position: relative;
+  z-index: 1;
+}
+
+.bg-oak-wrapper {
+  position: absolute;
+  left: -4vw;
+  bottom: -2vh;
+  height: 98vh;
+  width: auto;
+  /* screen: makes the black PNG-background pixels disappear into the dark page.
+     IMPORTANT: no opacity here — opacity would create an isolation group
+     that breaks the screen blend against the page. */
+  mix-blend-mode: screen;
+}
+
+.bg-oak-wrapper img {
+  height: 100%;
+  width: auto;
+  display: block;
+  /* invert so the tree silhouette is white and the PNG background is black */
+  filter: invert(1);
+}
+
+/* multiply: white-tree × #295E37 = #295E37, black-bg × #295E37 = black.
+   This colorizes only the tree shape, leaves the bg dark. */
+.bg-oak-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #162e1d;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Primary sacred geometry — Flower of Life + Metatron's Cube
+   Centered over the left column (where the hero frame lives) so
+   the circles and lines are visible peeking out around the frame edges */
+.bg-geometry-primary {
+  position: absolute;
+  left: 26%;
+  top: 47%;
+  transform: translate(-50%, -50%);
+  width: min(58vw, 680px);
+  opacity: 0.065;
+}
+
+.bg-geometry-primary svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Secondary sacred geometry — Merkaba / Star Tetrahedron
+   Positioned over the right column (behind the newsletter panel) */
+.bg-geometry-secondary {
+  position: absolute;
+  left: 73%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(36vw, 420px);
+  opacity: 0.042;
+}
+
+.bg-geometry-secondary svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ─── Hero two-column layout ─── */
+
+.hero-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3xl);
+  padding: var(--space-xl) 0 var(--space-lg);
+  align-items: center;
+}
+
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.episodes-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+@media (max-width: 900px) {
+  .hero-section {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    text-align: center;
+  }
+  .episodes-preview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Hero frame ─── */
+
+.hero-frame {
+  position: relative;
+  display: block;
+  padding: 2.25rem 3rem;
+  border: 1px solid rgba(179, 214, 181, 0.5);
+  background-color: rgba(46, 62, 82, 0.25);
+  text-align: center;
+}
+
+/* Outer double-border */
+.hero-frame::before {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border: 1px solid rgba(179, 214, 181, 0.2);
+  pointer-events: none;
+}
+
+/* Corner marks */
+.hero-frame .fc {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-style: solid;
+  border-color: var(--color-sage);
+  opacity: 0.75;
+}
+
+.hero-frame .fc-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.hero-frame .fc-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+.hero-frame .fc-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+.hero-frame .fc-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }

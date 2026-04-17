@@ -59,11 +59,7 @@ export default function AboutPage() {
               <h4 style={{ marginBottom: 'var(--space-sm)' }}>Health</h4>
               <p className="text-muted text-small">We pursue health because weakness lies.</p>
             </div>
-            <div className="card">
-              <h4 style={{ marginBottom: 'var(--space-sm)' }}>Wealth</h4>
-              <p className="text-muted text-small">We pursue wealth because dependency corrupts speech.</p>
-            </div>
-            <div className="card">
+<div className="card">
               <h4 style={{ marginBottom: 'var(--space-sm)' }}>Skill</h4>
               <p className="text-muted text-small">We pursue skill because competence grounds confidence.</p>
             </div>
@@ -74,9 +70,11 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section>
+        <section style={{ marginBottom: 'var(--space-2xl)' }}>
           <h2 style={{ marginBottom: 'var(--space-md)' }}>Follow Along</h2>
-          <TwitterFeed />
+          <div data-theme="dark">
+            <TwitterFeed />
+          </div>
         </section>
       </div>
     </div>

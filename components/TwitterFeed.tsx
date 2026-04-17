@@ -1,27 +1,18 @@
-"use client";
+import { Tweet } from "react-tweet";
 
-import { useEffect } from "react";
+const TWEET_IDS = [
+  "1981456717272539372",
+  "2033842744607613264",
+];
 
 export default function TwitterFeed() {
-  useEffect(() => {
-    // Load Twitter widget script
-    const script = document.createElement("script");
-    script.src = "https://platform.twitter.com/widgets.js";
-    script.async = true;
-    script.charset = "utf-8";
-    document.body.appendChild(script);
-  }, []);
-
   return (
-    <div className="card" style={{ maxWidth: '400px' }}>
-      <a 
-        className="twitter-timeline" 
-        href="https://twitter.com/Holding_frame?ref_src=twsrc%5Etfw"
-        data-theme="dark"
-        style={{ color: 'var(--color-sage)' }}
-      >
-        Tweets by @Holding_frame
-      </a>
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-md)' }}>
+      {TWEET_IDS.map((id) => (
+        <div key={id} style={{ flex: '1 1 340px', maxWidth: '500px' }}>
+          <Tweet id={id} />
+        </div>
+      ))}
     </div>
   );
 }
